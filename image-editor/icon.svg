@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Image Editor icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset="0.55" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fde047"/>
+      <stop offset="0.5" stop-color="#fb923c"/>
+      <stop offset="1" stop-color="#f472b6"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="92" y="92" width="200" height="200" rx="14" fill="none" stroke="#ffffff" stroke-width="12" stroke-dasharray="26 18" stroke-linecap="round" opacity="0.9"/>
+  <path d="M120 372 C190 250 270 420 340 300 S420 210 410 160" fill="none" stroke="url(#stroke)" stroke-width="44" stroke-linecap="round"/>
+  <circle cx="392" cy="128" r="30" fill="#ffffff"/>
+  <path d="M392 82 L402 118 L438 128 L402 138 L392 174 L382 138 L346 128 L382 118 Z" fill="#ffffff" opacity="0.95"/>
+  <rect x="284" y="284" width="26" height="26" rx="5" fill="#ffffff" stroke="#2563eb" stroke-width="6"/>
+  <rect x="79" y="79" width="26" height="26" rx="5" fill="#ffffff" stroke="#2563eb" stroke-width="6"/>
+</svg>

@@ -4,11 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Image Editor</title>
+<meta name="theme-color" content="#2563eb">
+<meta name="description" content="A fast image editor with layers, shapes, text, crop and filters.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22 role=%22img%22 aria-label=%22Image Editor icon%22%3E%3Cdefs%3E%3ClinearGradient id=%22bg%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%237c3aed%22/%3E%3Cstop offset=%220.55%22 stop-color=%22%232563eb%22/%3E%3Cstop offset=%221%22 stop-color=%22%2306b6d4%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22stroke%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%220%22%3E%3Cstop offset=%220%22 stop-color=%22%23fde047%22/%3E%3Cstop offset=%220.5%22 stop-color=%22%23fb923c%22/%3E%3Cstop offset=%221%22 stop-color=%22%23f472b6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22url(%23bg)%22/%3E%3Crect x=%2292%22 y=%2292%22 width=%22200%22 height=%22200%22 rx=%2214%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%2212%22 stroke-dasharray=%2226 18%22 stroke-linecap=%22round%22 opacity=%220.9%22/%3E%3Cpath d=%22M120 372 C190 250 270 420 340 300 S420 210 410 160%22 fill=%22none%22 stroke=%22url(%23stroke)%22 stroke-width=%2244%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%22392%22 cy=%22128%22 r=%2230%22 fill=%22%23ffffff%22/%3E%3Cpath d=%22M392 82 L402 118 L438 128 L402 138 L392 174 L382 138 L346 128 L382 118 Z%22 fill=%22%23ffffff%22 opacity=%220.95%22/%3E%3Crect x=%22284%22 y=%22284%22 width=%2226%22 height=%2226%22 rx=%225%22 fill=%22%23ffffff%22 stroke=%22%232563eb%22 stroke-width=%226%22/%3E%3Crect x=%2279%22 y=%2279%22 width=%2226%22 height=%2226%22 rx=%225%22 fill=%22%23ffffff%22 stroke=%22%232563eb%22 stroke-width=%226%22/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   body { margin: 0; height: 100vh; font-family: system-ui, sans-serif; background: #3b3b3b; color: #eee; display: flex; flex-direction: column; }
   header, .options { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; padding: 0.4rem 0.75rem; background: #2a2a2a; border-bottom: 1px solid #111; }
+  .brand { display: flex; align-items: center; gap: 0.5rem; padding-right: 0.75rem; border-right: 1px solid #444; font-weight: 700; letter-spacing: 0.02em; background: linear-gradient(90deg, #a78bfa, #38bdf8, #f9a8d4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .brand img { width: 1.75rem; height: 1.75rem; }
   .group { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; padding-right: 0.6rem; border-right: 1px solid #444; }
   .group:last-child { border-right: 0; }
   button, .file-btn { font: inherit; font-size: 0.875rem; color: #eee; background: #4a4a4a; border: 1px solid #666; border-radius: 4px; padding: 0.25rem 0.55rem; cursor: pointer; }
@@ -59,6 +65,7 @@
 </head>
 <body>
 <header>
+  <div class="brand"><img alt="" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22 role=%22img%22 aria-label=%22Image Editor icon%22%3E%3Cdefs%3E%3ClinearGradient id=%22bg%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%237c3aed%22/%3E%3Cstop offset=%220.55%22 stop-color=%22%232563eb%22/%3E%3Cstop offset=%221%22 stop-color=%22%2306b6d4%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22stroke%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%220%22%3E%3Cstop offset=%220%22 stop-color=%22%23fde047%22/%3E%3Cstop offset=%220.5%22 stop-color=%22%23fb923c%22/%3E%3Cstop offset=%221%22 stop-color=%22%23f472b6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22url(%23bg)%22/%3E%3Crect x=%2292%22 y=%2292%22 width=%22200%22 height=%22200%22 rx=%2214%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%2212%22 stroke-dasharray=%2226 18%22 stroke-linecap=%22round%22 opacity=%220.9%22/%3E%3Cpath d=%22M120 372 C190 250 270 420 340 300 S420 210 410 160%22 fill=%22none%22 stroke=%22url(%23stroke)%22 stroke-width=%2244%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%22392%22 cy=%22128%22 r=%2230%22 fill=%22%23ffffff%22/%3E%3Cpath d=%22M392 82 L402 118 L438 128 L402 138 L392 174 L382 138 L346 128 L382 118 Z%22 fill=%22%23ffffff%22 opacity=%220.95%22/%3E%3Crect x=%22284%22 y=%22284%22 width=%2226%22 height=%2226%22 rx=%225%22 fill=%22%23ffffff%22 stroke=%22%232563eb%22 stroke-width=%226%22/%3E%3Crect x=%2279%22 y=%2279%22 width=%2226%22 height=%2226%22 rx=%225%22 fill=%22%23ffffff%22 stroke=%22%232563eb%22 stroke-width=%226%22/%3E%3C/svg%3E"><span>Image Editor</span></div>
   <div class="group" role="group" aria-label="File">
     <label class="file-btn">Open
       <input type="file" id="openInput" accept="image/*">
